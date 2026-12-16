@@ -6,7 +6,7 @@ new Outline document from a task (pre-filled with the task title and
 description). The Outline API token stays on the server — workspace settings
 hold it as a secret and the browser never sees it.
 
-**Repository:** https://github.com/pavelshmk/kaneo-plugin-outline — prebuilt
+**Repository:** https://github.com/bakatrouble/kaneo-plugin-outline — prebuilt
 tarballs are attached to GitHub releases for install without a local build.
 
 Built with [`@kaneo/plugin-sdk`](https://kaneo.app/docs/core/plugins/writing-plugins)

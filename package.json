@@ -8,7 +8,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pavelshmk/kaneo-plugin-outline.git"
+    "url": "git+https://github.com/bakatrouble/kaneo-plugin-outline.git"
   },
   "files": [
     "dist"
