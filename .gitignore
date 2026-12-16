@@ -1,0 +1,7 @@
+node_modules/
+dist/
+/kaneo-plugin-outline-*.tgz
+.env
+.env.*
+!.env.example
+coverage/
