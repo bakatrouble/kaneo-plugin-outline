@@ -56,8 +56,21 @@ Mounted under `/api/plugins/kaneo-plugin-outline/`. Every route goes through a
 | `POST /projects/:projectId/tasks/:taskId/documents`           | task `update`    | Create a doc from the task and link it |
 | `POST /workspaces/:workspaceId/search`                        | workspace `read` | Search Outline (`documents.search`)    |
 | `GET /workspaces/:workspaceId/collections`                    | workspace `read` | Collections for the create form        |
+| `GET /projects/:projectId/tasks/:taskId/mcp/tools`            | task `read`      | Advertised MCP tools (discovery)       |
+| `POST /projects/:projectId/tasks/:taskId/mcp/tools/call`      | task `update`    | Dispatch an advertised MCP tool        |
 
 Linked docs are stored per workspace under `project:<projectId>:task:<taskId>`.
+
+### MCP tool discovery
+
+Outline implements the tool-discovery convention used by
+`kaneo-plugin-mcp-bridge` at task scope: `GET .../mcp/tools` advertises
+`list_links`, `attach_link`, `detach_link`, `search_docs`,
+`list_collections`, `preview_doc`, and `create_doc`; `POST .../mcp/tools/call`
+with `{ "name", "arguments" }` dispatches them (same guards/storage/client as
+the REST routes above) and returns `{ "result": ... }`. Through the bridge,
+pass `path=/projects/<projectId>/tasks/<taskId>` to `list_plugin_tools` /
+`plugin_tool_call` since the tools are nested under the task.
 Create defaults: publish only when a collection is chosen (per-form pick, else
 the `defaultCollectionId` setting); otherwise the doc is created as a draft,
 because Outline requires a collection (or parent) to publish.

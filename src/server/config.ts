@@ -1,6 +1,10 @@
 import type { SettingsValues } from "@kaneo/plugin-sdk/server";
 import type { Kaneo } from "./context.js";
-import { OutlineError } from "./outline-client.js";
+import {
+  createOutlineClient,
+  OutlineError,
+  type OutlineClient,
+} from "./outline-client.js";
 import type { settings } from "./settings.js";
 
 export type OutlineConfig = {
@@ -30,4 +34,16 @@ export function resolveOutlineConfig(
     workspaceSettings.defaultCollectionId?.trim() || undefined;
 
   return { baseUrl, apiToken, defaultCollectionId };
+}
+
+export async function outlineClientFor(
+  kaneo: Kaneo,
+  workspaceId: string,
+): Promise<{ client: OutlineClient; defaultCollectionId?: string }> {
+  const workspaceSettings = await kaneo.settings(workspaceId);
+  const config = resolveOutlineConfig(kaneo, workspaceSettings);
+  return {
+    client: createOutlineClient(config),
+    defaultCollectionId: config.defaultCollectionId,
+  };
 }
