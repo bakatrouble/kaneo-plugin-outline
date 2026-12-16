@@ -1,5 +1,10 @@
 # kaneo-plugin-outline
 
+> **Moved:** This plugin now lives in the
+> [kaneo-plugins](https://github.com/bakatrouble/kaneo-plugins) monorepo at
+> `plugins/outline` (current release: `outline-v0.2.0`). This repository is
+> archived and will not receive further updates.
+
 Link [Outline](https://www.getoutline.com) documents to Kaneo tasks: search the
 wiki from the task panel, attach documents, preview them inline, and create a
 new Outline document from a task (pre-filled with the task title and
